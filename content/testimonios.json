@@ -1,0 +1,5 @@
+{
+  "_ayuda": "Agrega aquí testimonios reales de clientes que autorizaron publicarlos. La sección 'Reseñas' se oculta sola mientras la lista esté vacía. Campos: nombre (ej. 'María P.'), comuna (opcional), calificacion (1 a 5), comentario, fecha (AAAA-MM-DD, opcional), imagen (ruta dentro de public/, opcional). En googleReviewsUrl puedes pegar el enlace a tus reseñas de Google Maps para mostrar el botón 'Ver reseñas en Google'.",
+  "googleReviewsUrl": "",
+  "testimonios": []
+}
