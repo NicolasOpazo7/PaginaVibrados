@@ -21,7 +21,7 @@ export function usePageMotion(){
     const elements=document.querySelectorAll<HTMLElement>('[data-reveal]');
     const targets=new Map<HTMLElement,HTMLElement[]>();
     elements.forEach(section=>{
-      const parts=Array.from(section.querySelectorAll<HTMLElement>('.section-heading, .service-grid > .service, .gallery-access, .project-motion-wrapper, .reviews-motion-wrapper, .quote-grid > *, .company-strip > .wrap'));
+      const parts=Array.from(section.querySelectorAll<HTMLElement>('.section-heading, .service-grid > .svc, .gallery-access, .project-motion-wrapper, .reviews-motion-wrapper, .quote-grid > *, .company-strip > .wrap'));
       targets.set(section,parts.length?parts:[section]);
     });
     const show=(section:HTMLElement)=>{

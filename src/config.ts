@@ -1,6 +1,11 @@
 import {useSupabase,listPublicReviews,submitSupabaseReview} from './services/supabaseReviews';
 export const company = {about:'Cierres de hormigón resistentes y duraderos para proteger tu propiedad.',name:'Vibrados Lagunilla', whatsapp:'56932184992', phone:'999297952', address:'Camino Las Rastras, KM 12, Talca'};
-export const wa = (text='Hola, me gustaría solicitar una cotización con Vibrados Lagunilla.') => `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(text)}`;
+/** Muestra un número chileno legible: 56932184992 o 932184992 → "+56 9 3218 4992". */
+export function formatPhone(value:string){
+  const digits=value.replace(/\D/g,'').replace(/^56(?=\d{9}$)/,'');
+  return digits.length===9?`+56 ${digits[0]} ${digits.slice(1,5)} ${digits.slice(5)}`:value;
+}
+export const wa =(text='Hola, me gustaría solicitar una cotización con Vibrados Lagunilla.') => `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(text)}`;
 export const staticSite=import.meta.env?.VITE_STATIC_SITE==='true';
 // This public URL contains no credentials. Admin sessions stay on the Node server.
 export const reviewsServer=(import.meta.env?.VITE_REVIEWS_API_URL||'').replace(/\/$/,'');
